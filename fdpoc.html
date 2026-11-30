@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FD-POC</title></head><body style="font:13px monospace;padding:10px">
+<h3>FD bridge PoC</h3><pre id="o">running...</pre>
+<script>
+const L=[];
+function p(k,v){L.push(k+" = "+v);document.getElementById('o').textContent=L.join("\n");}
+function t(k,f){try{p(k,f())}catch(e){p(k,"ERR "+e)}}
+t("isWrapper",()=>AndroidWrapper.isWrapper());
+t("awSDK",()=>AndroidWrapper.getPreference("awSDK"));
+t("gcMessage",()=>AndroidWrapper.getPreference("gcMessage"));
+t("debugWebAppUrl.before",()=>AndroidWrapper.getPreference("debugWebAppUrl"));
+try{AndroidWrapper.savePreference("debugWebAppUrl",location.href);p("save","ok")}catch(e){p("save","ERR "+e)}
+t("debugWebAppUrl.after",()=>AndroidWrapper.getPreference("debugWebAppUrl"));
+</script></body></html>
